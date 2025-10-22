@@ -48,7 +48,7 @@ setup(
         "fiscal code",
     ],
     install_requires=[
-        "python-dateutil ~= 2.8.0, < 3.0.0",
+        "python-dateutil >= 2.8, < 2.10",
         "python-fsutil >= 0.6.0, < 1.0.0",
         "python-slugify >= 6.0.1, < 6.2.0",
     ],
