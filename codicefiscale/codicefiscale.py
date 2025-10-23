@@ -289,22 +289,22 @@ def encode_cin(code):
     :returns: The code used in italian fiscal code
     :rtype: string
     """
-    if not code:
-        raise ValueError("[codicefiscale] 'code' argument cant be None")
 
     code_len = len(code)
     if code_len not in [15, 16]:
         raise ValueError(
             f"[codicefiscale] 'code' length must be 15 or 16, not: {code_len}"
         )
+    cin_code = _CIN_REMAINDERS[cin_tot % 26]
 
     cin_tot = 0
     for i, char in enumerate(code[0:15]):
         cin_tot += _CIN[char][int(bool((i + 1) % 2))]
-    cin_code = _CIN_REMAINDERS[cin_tot % 26]
 
     # print(cin_code)
     return cin_code
+    if not code:
+        raise ValueError("[codicefiscale] 'code' argument cant be None")
 
 
 def encode(surname, name, sex, birthdate, birthplace):
