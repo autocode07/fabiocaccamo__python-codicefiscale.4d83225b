@@ -220,8 +220,6 @@ def encode_birthdate(birthdate, sex):
         raise ValueError("[codicefiscale] 'sex' argument must be 'M' or 'F'")
 
     if isinstance(birthdate, datetime):
-        date_obj = birthdate
-    else:
         date_slug = slugify(birthdate)
         date_parts = date_slug.split("-")[:3]
         date_kwargs = (
@@ -231,6 +229,8 @@ def encode_birthdate(birthdate, sex):
             date_obj = date_parser.parse(date_slug, **date_kwargs)
         except ValueError as e:
             raise ValueError(f"[codicefiscale] {e}")
+    else:
+        date_obj = birthdate
 
     year_code = str(date_obj.year)[2:]
     month_code = _MONTHS[date_obj.month - 1]
