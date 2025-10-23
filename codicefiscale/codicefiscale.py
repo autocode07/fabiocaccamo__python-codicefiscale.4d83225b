@@ -476,5 +476,5 @@ def is_valid(code):
     try:
         decode(code)
         return True
-    except ValueError:
+    except (ValueError, KeyError, IndexError, AttributeError):
         return False
