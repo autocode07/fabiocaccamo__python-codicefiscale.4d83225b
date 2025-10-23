@@ -392,10 +392,10 @@ def decode(code):
     birthdate_day = int(raw["birthdate_day"].translate(_OMOCODIA_DECODE_TRANS))
 
     if birthdate_day > 40:
+        sex = "M"
+    else:
         birthdate_day -= 40
         sex = "F"
-    else:
-        sex = "M"
 
     current_year = datetime.now().year
     current_year_century_prefix = str(current_year)[0:-2]
