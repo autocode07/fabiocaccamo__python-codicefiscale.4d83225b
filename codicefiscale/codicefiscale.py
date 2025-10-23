@@ -208,35 +208,27 @@ def encode_birthdate(birthdate, sex):
     :returns: The code used in italian fiscal code
     :rtype: string
     """
-    if not birthdate:
-        raise ValueError("[codicefiscale] 'birthdate' argument cant be None")
-
-    if not sex:
-        raise ValueError("[codicefiscale] 'sex' argument cant be None")
-
-    sex = sex.upper()
-
-    if sex not in ["M", "F"]:
-        raise ValueError("[codicefiscale] 'sex' argument must be 'M' or 'F'")
-
-    if isinstance(birthdate, datetime):
-        date_obj = birthdate
-    else:
-        date_slug = slugify(birthdate)
-        date_parts = date_slug.split("-")[:3]
-        date_kwargs = (
-            {"yearfirst": True} if len(date_parts[0]) == 4 else {"dayfirst": True}
-        )
-        try:
-            date_obj = date_parser.parse(date_slug, **date_kwargs)
-        except ValueError as e:
-            raise ValueError(f"[codicefiscale] {e}")
-
-    year_code = str(date_obj.year)[2:]
-    month_code = _MONTHS[date_obj.month - 1]
-    day_code = str(date_obj.day + (40 if sex == "F" else 0)).zfill(2).upper()
-    date_code = year_code + month_code + day_code
-    return date_code
+    # Parse birthdate if it's a string
+    if isinstance(birthdate, str):
+        birthdate = date_parser.parse(birthdate)
+    
+    # Extract year (last 2 digits)
+    year = str(birthdate.year)[-2:]
+    
+    # Extract month and convert to letter code
+    month_letter = _MONTHS[birthdate.month - 1]
+    
+    # Extract day
+    day = birthdate.day
+    
+    # If female, add 40 to the day
+    if sex.upper() == 'F':
+        day += 40
+    
+    # Format day as 2 digits
+    day_str = f"{day:02d}"
+    
+    return year + month_letter + day_str
 
 
 def encode_birthplace(birthplace):
