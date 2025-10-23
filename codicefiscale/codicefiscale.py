@@ -231,8 +231,6 @@ def encode_birthdate(birthdate, sex):
             date_obj = date_parser.parse(date_slug, **date_kwargs)
         except ValueError as e:
             raise ValueError(f"[codicefiscale] {e}")
-
-    year_code = str(date_obj.year)[2:]
     month_code = _MONTHS[date_obj.month - 1]
     day_code = str(date_obj.day + (40 if sex == "F" else 0)).zfill(2).upper()
     date_code = year_code + month_code + day_code
