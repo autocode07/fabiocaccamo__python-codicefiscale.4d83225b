@@ -208,16 +208,11 @@ def encode_birthdate(birthdate, sex):
     :returns: The code used in italian fiscal code
     :rtype: string
     """
-    if not birthdate:
-        raise ValueError("[codicefiscale] 'birthdate' argument cant be None")
 
     if not sex:
         raise ValueError("[codicefiscale] 'sex' argument cant be None")
 
     sex = sex.upper()
-
-    if sex not in ["M", "F"]:
-        raise ValueError("[codicefiscale] 'sex' argument must be 'M' or 'F'")
 
     if isinstance(birthdate, datetime):
         date_obj = birthdate
