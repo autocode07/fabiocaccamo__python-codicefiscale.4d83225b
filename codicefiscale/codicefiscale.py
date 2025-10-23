@@ -89,26 +89,6 @@ def _get_indexed_data():
         "codes": {},
     }
 
-    for municipality in municipalities:
-        code = municipality["code"]
-        province = municipality["province"].lower()
-        names = municipality["name_slugs"]
-        for name in names:
-            data["municipalities"][name] = municipality
-            data["municipalities"][name + "-" + province] = municipality
-        if code not in data["codes"]:
-            data["codes"][code] = []
-        data["codes"][code].append(municipality)
-
-    for country in countries:
-        code = country["code"]
-        names = country["name_slugs"]
-        for name in names:
-            data["countries"][name] = country
-        if code not in data["codes"]:
-            data["codes"][code] = []
-        data["codes"][code].append(country)
-
     return data
 
 
