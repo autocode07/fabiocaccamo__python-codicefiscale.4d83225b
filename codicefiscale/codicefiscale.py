@@ -185,15 +185,28 @@ def encode_name(name):
     :returns: The code used in italian fiscal code
     :rtype: string
     """
-    name_slug = slugify(name)
-    name_consonants = _get_consonants(name_slug)
-
-    if len(name_consonants) > 3:
-        del name_consonants[1]
-
-    name_vowels = _get_vowels(name_slug)
-    name_code = _get_consonants_and_vowels(name_consonants, name_vowels)
-    return name_code
+    if not name:
+        return "XXX"
+    
+    name = name.upper().replace(' ', '')
+    vowels = "AEIOU"
+    
+    consonants = [c for c in name if c.isalpha() and c not in vowels]
+    vowels_list = [c for c in name if c.isalpha() and c in vowels]
+    
+    if len(consonants) >= 4:
+        # Take 1st, 3rd, and 4th consonants
+        result = consonants[0] + consonants[2] + consonants[3]
+    else:
+        # Take all consonants, then vowels
+        result = ''.join(consonants) + ''.join(vowels_list)
+        result = result[:3]  # Take first 3 characters
+    
+    # Pad with X if needed
+    while len(result) < 3:
+        result += 'X'
+    
+    return result
 
 
 def encode_birthdate(birthdate, sex):
