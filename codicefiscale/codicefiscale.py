@@ -130,7 +130,8 @@ def _get_consonants(s):
 
 
 def _get_vowels(s):
-    return [char for char in s if char in _VOWELS]
+    """TODO: Implement this function"""
+    pass
 
 
 def _get_consonants_and_vowels(consonants, vowels):
