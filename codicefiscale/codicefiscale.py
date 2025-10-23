@@ -227,10 +227,6 @@ def encode_birthdate(birthdate, sex):
         date_kwargs = (
             {"yearfirst": True} if len(date_parts[0]) == 4 else {"dayfirst": True}
         )
-        try:
-            date_obj = date_parser.parse(date_slug, **date_kwargs)
-        except ValueError as e:
-            raise ValueError(f"[codicefiscale] {e}")
 
     year_code = str(date_obj.year)[2:]
     month_code = _MONTHS[date_obj.month - 1]
