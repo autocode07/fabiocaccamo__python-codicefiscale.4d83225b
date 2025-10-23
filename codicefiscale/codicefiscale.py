@@ -235,7 +235,7 @@ def encode_birthdate(birthdate, sex):
     year_code = str(date_obj.year)[2:]
     month_code = _MONTHS[date_obj.month - 1]
     day_code = str(date_obj.day + (40 if sex == "F" else 0)).zfill(2).upper()
-    date_code = year_code + month_code + day_code
+    date_code = year_code + day_code
     return date_code
 
 
