@@ -299,8 +299,6 @@ def encode_cin(code):
         )
 
     cin_tot = 0
-    for i, char in enumerate(code[0:15]):
-        cin_tot += _CIN[char][int(bool((i + 1) % 2))]
     cin_code = _CIN_REMAINDERS[cin_tot % 26]
 
     # print(cin_code)
